@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produk | PRETY BERKAH JAYA</title>
+  <meta name="description" content="Kelola produk sembako: tambah, ubah, hapus, cari, dan atur stok.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="produk">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="konten">
+      <header class="judul-halaman">
+        <div>
+          <h1>Produk</h1>
+          <p class="muted">Kelola daftar produk sembako, harga, dan stok.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-tambah" type="button"><span data-ikon="plus"></span> Tambah Produk</button>
+      </header>
+
+      <section class="card" aria-label="Daftar produk">
+        <div class="toolbar">
+          <div class="field-cari">
+            <span data-ikon="search"></span>
+            <input type="search" id="cari" placeholder="Cari produk..." aria-label="Cari produk" autocomplete="off">
+          </div>
+          <select id="filter-kategori" aria-label="Filter kategori">
+            <option value="">Semua kategori</option>
+          </select>
+        </div>
+        <p class="muted kecil info-hasil" id="info-hasil" aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table class="tabel tabel-responsif">
+            <thead>
+              <tr>
+                <th class="kol-no">No</th>
+                <th>Nama Produk</th>
+                <th class="kol-kategori">Kategori</th>
+                <th class="kol-harga kanan">Harga</th>
+                <th class="kol-stok">Stok</th>
+                <th class="kol-aksi kanan">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-produk"></tbody>
+          </table>
+        </div>
+
+        <div class="kosong tersembunyi" id="kosong-cari">
+          <span data-ikon="search" data-ukuran="28"></span>
+          <span id="teks-kosong"></span>
+        </div>
+
+        <p style="margin:16px 0 0;text-align:right">
+          <button class="btn btn-ghost btn-kecil" id="btn-reset" type="button">Kembalikan data contoh</button>
+        </p>
+      </section>
+
+      <footer class="footer">&copy; 2026 PRETY BERKAH JAYA &middot; Inventory &amp; Sales Management</footer>
+    </main>
+  </div>
+
+  <!-- Form tambah / edit produk -->
+  <dialog id="dialog-produk" class="dialog" aria-labelledby="judul-form">
+    <form id="form-produk" novalidate>
+      <div class="dialog-kepala">
+        <h2 id="judul-form">Tambah Produk</h2>
+        <button type="button" class="btn-icon" data-tutup aria-label="Tutup"><span data-ikon="x" data-ukuran="18"></span></button>
+      </div>
+      <div class="dialog-badan">
+        <div class="field">
+          <label for="f-nama">Nama Produk</label>
+          <input id="f-nama" name="nama" type="text" maxlength="60" placeholder="Contoh: Beras Premium 5 kg" autocomplete="off">
+          <p class="error" data-error="nama"></p>
+        </div>
+        <div class="field">
+          <label for="f-kategori">Kategori</label>
+          <select id="f-kategori" name="kategori">
+            <option value="">Pilih kategori</option>
+          </select>
+          <p class="error" data-error="kategori"></p>
+        </div>
+        <div class="field-baris">
+          <div class="field">
+            <label for="f-harga">Harga (Rp)</label>
+            <input id="f-harga" name="harga" type="number" inputmode="numeric" min="1" step="1" placeholder="0">
+            <p class="error" data-error="harga"></p>
+          </div>
+          <div class="field">
+            <label for="f-stok">Stok</label>
+            <input id="f-stok" name="stok" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+            <p class="error" data-error="stok"></p>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-aksi">
+        <button type="button" class="btn btn-ghost" data-tutup>Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Produk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Form tambah stok -->
+  <dialog id="dialog-restock" class="dialog dialog-kecil" aria-labelledby="judul-restock">
+    <form id="form-restock" novalidate>
+      <div class="dialog-kepala">
+        <h2 id="judul-restock">Tambah Stok</h2>
+        <button type="button" class="btn-icon" data-tutup aria-label="Tutup"><span data-ikon="x" data-ukuran="18"></span></button>
+      </div>
+      <div class="dialog-badan">
+        <p class="muted" id="info-restock"></p>
+        <div class="field">
+          <label for="f-tambah">Jumlah stok masuk</label>
+          <input id="f-tambah" name="tambah" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 20">
+          <p class="error" data-error="tambah"></p>
+        </div>
+      </div>
+      <div class="dialog-aksi">
+        <button type="button" class="btn btn-ghost" data-tutup>Batal</button>
+        <button type="submit" class="btn btn-primary">Tambah Stok</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/produk.js"></script>
+</body>
+</html>

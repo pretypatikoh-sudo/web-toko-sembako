@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | PRETY BERKAH JAYA</title>
+  <meta name="description" content="PRETY BERKAH JAYA - aplikasi pengelolaan stok dan penjualan toko sembako.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="dashboard">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="konten">
+      <section class="card hero" aria-labelledby="judul-dashboard">
+        <div>
+          <p class="eyebrow" id="sapaan">Selamat datang</p>
+          <h1 id="judul-dashboard">Dashboard PRETY BERKAH JAYA</h1>
+          <p class="muted" id="tanggal-hari-ini"></p>
+        </div>
+        <div class="hero-aksi">
+          <a class="btn btn-primary" href="transaksi.html"><span data-ikon="cart"></span> Transaksi Baru</a>
+          <a class="btn btn-soft" href="produk.html"><span data-ikon="box"></span> Kelola Produk</a>
+        </div>
+      </section>
+
+      <section class="stat-grid" aria-label="Ringkasan toko">
+        <article class="stat-card">
+          <div class="stat-atas">
+            <p class="stat-label">Jumlah Produk</p>
+            <span class="stat-ikon tint-1" data-ikon="box" data-ukuran="22"></span>
+          </div>
+          <p class="stat-nilai" id="stat-produk">0</p>
+          <p class="stat-ket">jenis barang terdaftar</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-atas">
+            <p class="stat-label">Total Stok Barang</p>
+            <span class="stat-ikon tint-2" data-ikon="layers" data-ukuran="22"></span>
+          </div>
+          <p class="stat-nilai" id="stat-stok">0</p>
+          <p class="stat-ket" id="ket-stok"></p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-atas">
+            <p class="stat-label">Jumlah Transaksi</p>
+            <span class="stat-ikon tint-3" data-ikon="receipt" data-ukuran="22"></span>
+          </div>
+          <p class="stat-nilai" id="stat-transaksi">0</p>
+          <p class="stat-ket">transaksi tersimpan</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-atas">
+            <p class="stat-label">Total Penjualan</p>
+            <span class="stat-ikon tint-4" data-ikon="wallet" data-ukuran="22"></span>
+          </div>
+          <p class="stat-nilai" id="stat-penjualan">Rp 0</p>
+          <p class="stat-ket">dari semua transaksi</p>
+        </article>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="judul-menipis">
+          <div class="kepala-kartu">
+            <h2 class="judul-kartu" id="judul-menipis">Stok Menipis</h2>
+            <span class="badge badge-warn" id="jumlah-menipis"></span>
+          </div>
+          <p class="muted kecil">Produk dengan stok 10 atau kurang perlu segera diisi ulang.</p>
+          <ul class="daftar" id="daftar-menipis"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="judul-terakhir">
+          <div class="kepala-kartu">
+            <h2 class="judul-kartu" id="judul-terakhir">Transaksi Terakhir</h2>
+            <a class="btn btn-soft btn-kecil" href="transaksi.html">Lihat semua</a>
+          </div>
+          <p class="muted kecil">Lima transaksi terbaru yang tersimpan.</p>
+          <ul class="daftar" id="daftar-terakhir"></ul>
+        </section>
+      </div>
+
+      <footer class="footer">&copy; 2026 PRETY BERKAH JAYA &middot; Inventory &amp; Sales Management</footer>
+    </main>
+  </div>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

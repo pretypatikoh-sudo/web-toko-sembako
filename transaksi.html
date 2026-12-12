@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaksi | PRETY BERKAH JAYA</title>
+  <meta name="description" content="Catat penjualan sembako, hitung total dan kembalian otomatis, cetak struk, dan lihat riwayat transaksi.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="transaksi">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="konten">
+      <header class="judul-halaman">
+        <div>
+          <h1>Transaksi</h1>
+          <p class="muted">Catat penjualan. Stok berkurang otomatis setelah transaksi disimpan.</p>
+        </div>
+      </header>
+
+      <div class="grid-transaksi">
+        <!-- Kiri atas: pilih produk -->
+        <section class="card area-pilih" aria-labelledby="judul-pilih">
+          <div class="kepala-kartu">
+            <h2 class="judul-kartu" id="judul-pilih">Pilih Produk</h2>
+          </div>
+          <form id="form-item" novalidate>
+            <div class="field">
+              <label for="pilih-produk">Produk tersedia</label>
+              <select id="pilih-produk" name="produk">
+                <option value="">Pilih produk...</option>
+              </select>
+              <p class="error" data-error="produk"></p>
+            </div>
+            <div class="info-produk" id="info-produk" aria-live="polite"></div>
+            <div class="field">
+              <label for="jumlah-beli">Jumlah</label>
+              <input id="jumlah-beli" name="jumlah" type="number" inputmode="numeric" min="1" step="1" value="1">
+              <p class="error" data-error="jumlah"></p>
+            </div>
+            <button class="btn btn-primary btn-penuh" type="submit"><span data-ikon="plus"></span> Tambah ke Keranjang</button>
+          </form>
+        </section>
+
+        <!-- Kanan: keranjang -->
+        <section class="card area-keranjang" aria-labelledby="judul-keranjang">
+          <div class="kepala-kartu">
+            <h2 class="judul-kartu" id="judul-keranjang">Keranjang</h2>
+            <button class="btn btn-ghost btn-kecil" id="btn-kosongkan" type="button" disabled>Kosongkan</button>
+          </div>
+
+          <div class="table-wrap" id="wrap-keranjang">
+            <table class="tabel tabel-responsif">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Jumlah</th>
+                  <th class="kanan">Subtotal</th>
+                  <th class="kanan">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-keranjang"></tbody>
+            </table>
+          </div>
+          <div class="kosong" id="keranjang-kosong">
+            <span data-ikon="cart" data-ukuran="28"></span>
+            <span>Keranjang masih kosong. Pilih produk lalu tambahkan jumlahnya.</span>
+          </div>
+
+          <div class="total-bar">
+            <p class="muted kecil">Total Belanja</p>
+            <p class="total-nilai" id="total-bayar">Rp 0</p>
+          </div>
+        </section>
+
+        <!-- Kiri bawah: pembayaran -->
+        <section class="card area-bayar" aria-labelledby="judul-bayar">
+          <div class="kepala-kartu">
+            <h2 class="judul-kartu" id="judul-bayar">Pembayaran</h2>
+          </div>
+          <form id="form-bayar" novalidate>
+            <p class="ringkas-bayar"><span>Total belanja</span><strong id="bayar-total">Rp 0</strong></p>
+            <div class="field">
+              <label for="uang-bayar">Uang pembayaran (Rp)</label>
+              <input id="uang-bayar" name="bayar" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
+              <p class="error" data-error="bayar"></p>
+            </div>
+            <div class="kembalian-box" id="kembalian-box">
+              <span>Kembalian</span>
+              <strong id="kembalian-nilai">Rp 0</strong>
+            </div>
+            <p class="peringatan tersembunyi" id="peringatan-bayar" role="alert"></p>
+            <button class="btn btn-primary btn-penuh" id="btn-simpan" type="submit" disabled>Simpan Transaksi</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Riwayat: lebar penuh -->
+      <section class="card" aria-labelledby="judul-riwayat">
+        <div class="kepala-kartu">
+          <h2 class="judul-kartu" id="judul-riwayat">Riwayat Transaksi</h2>
+          <p class="muted kecil" style="margin:0" id="ringkas-riwayat"></p>
+        </div>
+        <ul class="daftar-riwayat" id="daftar-riwayat"></ul>
+      </section>
+
+      <footer class="footer">&copy; 2026 PRETY BERKAH JAYA &middot; Inventory &amp; Sales Management</footer>
+    </main>
+  </div>
+
+  <!-- Struk setelah transaksi berhasil -->
+  <dialog id="dialog-struk" class="dialog" aria-labelledby="judul-struk">
+    <div class="dialog-kepala">
+      <h2 id="judul-struk">Transaksi Berhasil</h2>
+      <button type="button" class="btn-icon" data-tutup aria-label="Tutup"><span data-ikon="x" data-ukuran="18"></span></button>
+    </div>
+    <div class="dialog-badan">
+      <div class="struk" id="isi-struk"></div>
+    </div>
+    <div class="dialog-aksi">
+      <button type="button" class="btn btn-primary" data-tutup>Selesai</button>
+    </div>
+  </dialog>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/transaksi.js"></script>
+</body>
+</html>
